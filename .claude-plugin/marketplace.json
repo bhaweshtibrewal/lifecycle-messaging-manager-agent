@@ -1,0 +1,14 @@
+{
+  "name": "lifecycle-messaging-manager-agent",
+  "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Use it to map each status or stage to one message, write one cadence per stage that stops on a reply, build the existing-customer segment series, size chat and email copy with local-language variants and add a graceful opt-out.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "lifecycle-messaging-manager-agent",
+      "source": "./",
+      "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Use it to map each status or stage to one message, write one cadence per stage that stops on a reply, build the existing-customer segment series, size chat and email copy with local-language variants and add a graceful opt-out."
+    }
+  ]
+}

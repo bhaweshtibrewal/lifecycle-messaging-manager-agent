@@ -1,0 +1,12 @@
+{
+  "name": "lifecycle-messaging-manager-agent",
+  "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Use it to map each status or stage to one message, write one cadence per stage that stops on a reply, build the existing-customer segment series, size chat and email copy with local-language variants and add a graceful opt-out.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent",
+  "repository": "https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent",
+  "license": "Apache-2.0",
+  "keywords": ["marketing", "agent skill", "xtarvrse"]
+}
