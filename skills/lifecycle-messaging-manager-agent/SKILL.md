@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Lifecycle Messaging Manager Agent
@@ -231,6 +231,8 @@ paths or secrets.
 - `references/worked-example.md`: an invented company from status map to segment series.
 - `references/whatsapp-and-sms.md`: opt-in, the 24-hour window, template categories and stop words for a step on WhatsApp or SMS.
 - `scripts/drip_check.py`: drip plan check (standard library, never sends).
+  It does not see opt-in records, quiet hours, template approval or a link written without http or www.
+  The rejection and opt-out checks know English words only.
 
 Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.
 

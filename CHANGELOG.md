@@ -2,6 +2,16 @@
 
 All notable changes to Lifecycle Messaging Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+- Fixed: a message on WhatsApp or SMS was never checked for length. Both are now, and any other channel name is reported instead of passed.
+- Fixed: a row with an empty message passed. It is reported now.
+- Fixed: "Day 1", a missing cell or a file saved by Excel as "CSV UTF-8" crashed the script. "Day 1" is read as 1, and a day that is no number is reported.
+- Fixed: the same link in the message and in the `cta` column counted as two calls to action. A link that starts with www counts now.
+- Fixed: a promise such as "never hear from us" was missed when it wrapped over a line.
+- Fixed: a file with no rows gave "0 message(s), 0 problem(s)" and exit 0. It is an error now (exit 2), and so is a missing column.
+- `SKILL.md` and the README now say what the script does not see.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
