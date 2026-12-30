@@ -1,6 +1,6 @@
 {
   "name": "lifecycle-messaging-manager-agent",
-  "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Use it to map each status or stage to one message, write one cadence per stage that stops on a reply, build the existing-customer segment series, size chat and email copy with local-language variants and add a graceful opt-out.",
+  "description": "Use when people stop at a step such as the document upload and you need the follow-ups, when you want a cadence for people who got a quote but never paid or messages for customers who bought once and went quiet. Also for mapping each application status to one message, writing the same follow-ups in English and a local language, rewriting reminders that feel pushy and writing the opt-out reply. Writes one cadence per stage that stops on a reply and checks a drip plan with a script before it goes live. Not for deciding who enters which programme or testing templates (use demand-generation-manager-agent) or for a note to one named account (use customer-success-manager-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "lifecycle-messaging-manager-agent",
       "source": "./",
-      "description": "Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Use it to map each status or stage to one message, write one cadence per stage that stops on a reply, build the existing-customer segment series, size chat and email copy with local-language variants and add a graceful opt-out."
+      "description": "Use when people stop at a step such as the document upload and you need the follow-ups, when you want a cadence for people who got a quote but never paid or messages for customers who bought once and went quiet. Also for mapping each application status to one message, writing the same follow-ups in English and a local language, rewriting reminders that feel pushy and writing the opt-out reply. Writes one cadence per stage that stops on a reply and checks a drip plan with a script before it goes live. Not for deciding who enters which programme or testing templates (use demand-generation-manager-agent) or for a note to one named account (use customer-success-manager-agent)."
     }
   ]
 }

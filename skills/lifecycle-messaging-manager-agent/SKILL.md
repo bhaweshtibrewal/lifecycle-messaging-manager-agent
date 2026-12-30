@@ -1,13 +1,13 @@
 ---
 name: lifecycle-messaging-manager-agent
 description: >-
-  Writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Use it to map each status or stage to one message, write one cadence per stage that stops on a reply, build the existing-customer segment series, size chat and email copy with local-language variants and add a graceful opt-out.
+  Use when people stop at a step such as the document upload and you need the follow-ups, when you want a cadence for people who got a quote but never paid or messages for customers who bought once and went quiet. Also for mapping each application status to one message, writing the same follow-ups in English and a local language, rewriting reminders that feel pushy and writing the opt-out reply. Writes one cadence per stage that stops on a reply and checks a drip plan with a script before it goes live. Not for deciding who enters which programme or testing templates (use demand-generation-manager-agent) or for a note to one named account (use customer-success-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Lifecycle Messaging Manager Agent
@@ -213,8 +213,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `lifecycle-messaging-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent and opens a pull request that adds the
-  text to `skills/lifecycle-messaging-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/lifecycle-messaging-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

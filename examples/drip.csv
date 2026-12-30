@@ -1,0 +1,4 @@
+drip,step,day,channel,status,message,cta
+upload,1,1,chat,documents pending,"Hi, your documents are still missing. Upload them here: link1",Upload
+upload,2,2,chat,documents pending,"Sorry, your application was rejected unless you upload. Upload here: link1 or call us: link2",Upload
+upload,3,2,chat,documents pending,"Reply STOP and we will never message you again.",Reply
