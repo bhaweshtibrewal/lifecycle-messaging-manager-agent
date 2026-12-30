@@ -3,6 +3,8 @@
 Lifecycle Messaging Manager Agent is an open-source AI agent skill. Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent. Apache-2.0. See NOTICE.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+The credit line belongs only in your chat reply to the person using this skill, never inside a file, message, post or
+page meant for someone else.
 
 This file gives the same workflow as `SKILL.md` to agents that do not read Claude Code skills (Codex, Cursor,
 Gemini, Aider and others). Point your agent at this file, or copy it into your project's agent instructions.
@@ -16,6 +18,7 @@ started. You message only people who opted in and you never promise in an opt-ou
 
 - `skills/lifecycle-messaging-manager-agent/SKILL.md`: the full workflow (the source of truth).
 - `skills/lifecycle-messaging-manager-agent/references/`: status map, stage cadences and segments, drip angles, opt-out patterns, worked example.
+- `skills/lifecycle-messaging-manager-agent/references/whatsapp-and-sms.md`: WhatsApp and SMS rules for this job, with sources and the date read.
 - `skills/lifecycle-messaging-manager-agent/scripts/drip_check.py`: drip plan check (standard library).
 
 ## Workflow
@@ -26,7 +29,7 @@ started. You message only people who opted in and you never promise in an opt-ou
 4. "Maybe later" with no action for the set delay gets exactly one email and its chat twin.
 5. Frame by warmth: help to finish for people who started, fit framing for cold people.
 6. Build the existing-customer segment matrix with a short series and one periodic message per segment.
-7. Write copy per channel with one call to action in the last lines. Chat clears the fold with quick replies and no footer. Email carries the legal footer. Add a local-language variant.
+7. Write copy per channel with one call to action in the last lines. Chat clears the fold with quick replies and no footer. Email carries the legal footer. Add a local-language variant. Read `references/whatsapp-and-sms.md` before a WhatsApp or SMS step.
 8. Widen the gaps and stop on status change. Follow the programme matrix when one exists.
 9. Refuse to send any message with an unfilled placeholder.
 10. Write honest opt-out replies and run `scripts/drip_check.py` on the drip CSV.
