@@ -1,5 +1,5 @@
 {
-  "description": "Lifecycle Messaging Manager Agent: AI lifecycle messaging writer, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Free under Apache-2.0.",
+  "description": "Lifecycle Messaging Manager Agent: AI lifecycle messaging writer, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "lifecycle-marketing",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
