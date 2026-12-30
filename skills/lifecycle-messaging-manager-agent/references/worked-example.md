@@ -5,7 +5,7 @@ day value was set by the owner.
 
 **Status map.** Six statuses. Two get no marketing message because a transactional notice already covers them.
 
-**Stage cadence: started but not finished.** Gaps set by the owner: day 1, day 3, day 8.
+**Stage cadence: started, two lessons left.** Gaps set by the owner: day 1, day 3, day 8.
 
 | Step | Day | Channel | Message (English) | Call to action |
 |---|---|---|---|---|
