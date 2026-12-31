@@ -1,6 +1,6 @@
 # Lifecycle Messaging Manager Agent
 
-> Lifecycle Messaging Manager Agent: AI lifecycle messaging writer, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes the status-led, in-funnel recovery and existing-customer messages that move a person from drop-off to done and keep customers coming back. Free under Apache-2.0.
+> Lifecycle Messaging Manager Agent: AI lifecycle messaging writer, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know who to write to today and get each message finished. Writes the follow-ups for email, WhatsApp or text. Brings six default cadences with days, finished messages, what counts as marketing on WhatsApp and when to stop. Free under Apache-2.0.
 
 Lifecycle Messaging Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent. Apache-2.0. See NOTICE.
