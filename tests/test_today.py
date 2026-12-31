@@ -90,3 +90,35 @@ def test_our_own_cadences_pass_our_own_check():
     rows = list(csv.DictReader(io.StringIO(dc.read_text(SKILL / "references/cadences.csv"))))
     assert len(rows) == 17 and dc.check(rows) == []
     assert all(len(r["message"]) <= 320 for r in rows if r["channel"] == "chat")
+
+
+GOOD = "a,stopped,2027-01-13,0,,no,no,no,yes,yes" + TAIL
+
+
+def test_a_row_whose_cells_moved_is_never_written_to():
+    head = "id,case,since,last_step,last_sent,replied,done,name,thing,stop,ok_email,ok_chat,left,link,amount,date\n"
+    for body in ("a,quote,2027-01-10,0,,no,no,Ann,chairs, no,yes,no,yes,x,x,x,x\n", "a,quote,2027-01-10,0,,no,no,Ann,chairs, no,yes,no,yes,x,x,x,\n"):
+        rc, text, sent = run(body, head=head)
+        assert sent == [] and rc in (0, 1), text
+    rc, text, sent = run("a,stopped,2027-01-13,0,,no,no,no,yes,yes,Ada,the course,one, lesson,x,y,z\n" + GOOD)
+    assert rc == 1 and sent == [] and "more cells than the header" in text and "or that row is broken" in text, text
+    rc, text, sent = run("a,yes,yes,quote,2027-01-10,no\n", head="id,ok_email,ok_chat,case,since,replied,done,stop\n")
+    assert rc == 1 and sent == [] and "the row ends before done" in text, text
+
+
+def test_one_message_a_day_also_over_two_runs():
+    rows = "B,payment,2027-01-01,1,2027-01-14,no,no,no,yes,yes" + TAIL + GOOD.replace("a,", "b,", 1)
+    rc, text, sent = run(rows)
+    assert sent == [] and "has another message today" in text, text
+    assert len(run(rows.replace("2027-01-14", "2027-01-13"))[2]) >= 1
+
+
+def test_a_cell_cannot_add_a_line_or_a_formula():
+    row = 'a,stopped,2027-01-13,0,,no,no,no,yes,no,Ada,"chairs\nBcc: all(at)evil.example\x1b[8m",one lesson,https://a.example/x,5 EUR,31 May\n'
+    rc, text, sent = run(row)
+    assert len(sent) == 1 and "\nBcc" not in sent[0]["message"] and "\x1b" not in sent[0]["message"], sent
+    with tempfile.TemporaryDirectory() as d:
+        own = pathlib.Path(d, "c.csv")
+        own.write_text("drip,day,channel,category,message\nstopped,0,chat,service,{thing} waits for you\n")
+        for thing, start in (("=IMAGE(A1)", "'=IMAGE"), ("@SUM(1)", "'@SUM"), ("a table", "a table")):
+            assert run(GOOD.replace("the course", thing), "--cadences", str(own))[2][0]["message"].startswith(start), thing

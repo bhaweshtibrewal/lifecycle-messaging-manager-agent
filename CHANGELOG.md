@@ -2,6 +2,16 @@
 
 All notable changes to Lifecycle Messaging Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+Look at messages you prepared with `today.py` v0.5.0 when your list has commas inside a cell.
+
+- Fixed: a comma without quotes, for example "chairs, no" in `thing`, moved every later cell by one. Somebody who had said stop could get a finished message. A row with more or fewer cells than the header is now NEEDS A LOOK, and nobody with that id is written to in this run.
+- Fixed: "one message a day" counted only inside one run. When `last_sent` says that a message went out today, the other cases of that person wait for tomorrow.
+- Fixed: `A1` and `a1` are the same id, also for a stop.
+- Fixed: a cell with a line break could add a line such as `Bcc:` to a message, and a message that began like a spreadsheet formula was saved as one.
+- A row that lost a cell in one place and gained one in another looks complete. The script cannot see that.
+
 ## v0.5.0
 
 - New: `references/cadences.csv` and `cadences.md`: six default cadences with 17 finished messages, days, channels and what ends them. Before, the agent asked you for the days.

@@ -15,7 +15,8 @@ people.csv, one row per person and case (order of the columns does not matter):
   name, thing, left, link, amount, date     what goes into the text. Only what the message uses is needed
 
 It never sends. Nobody who replied, finished or said stop is written to. Nobody without consent either. A word it does not know in those
-columns counts as "do not write" and is reported. One message a day per id.
+columns counts as "do not write" and is reported. A row with more or fewer cells than the header is not judged, because every cell may be
+in the wrong column. One message a day per id, also when last_sent says that one went out today.
 It does not see: replies in your inbox, the time of day where they live or whether WhatsApp approved your template.
 Exit 0: every row was judged. Exit 1: some rows need a look. Exit 2: nothing was read.
 """
@@ -31,12 +32,23 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent.parent / "references" / "cadences.csv"
 YES, NO = {"yes", "y", "true", "1", "x", "ja", "si", "sí", "oui", "sim"}, {"no", "n", "false", "0", "-", "nein", "non", "não", "nao"}
 NEEDED = ("id", "case", "since", "replied", "done", "stop", "ok_email", "ok_chat")
+BROKEN = "(broken)"
 TOO_OLD = 45  # days late with the first message: our rule of thumb
 
 
 def die(text):
     print("today: " + text, file=sys.stderr)
     raise SystemExit(2)
+
+
+def line(text):
+    """One line without hidden characters, so a cell cannot add a line to a message or to this report."""
+    return "".join(c for c in " ".join(text.split()) if c.isprintable())
+
+
+def safe_cell(text):
+    """A spreadsheet runs a cell that begins like a formula. A plain number or phone number stays as it is."""
+    return "'" + text if re.match(r"\s*[=+@-]", text) and not re.fullmatch(r"[+-]?[\d\s().,-]+", text) else text
 
 
 def read_rows(path):
@@ -48,7 +60,13 @@ def read_rows(path):
     first = text.split("\n", 1)[0]
     mark = max(",;\t", key=first.count)
     rows = list(csv.DictReader(io.StringIO(text), delimiter=mark))
-    return [{(k or "").strip().lower().replace(" ", "_"): (v or "").strip() if not isinstance(v, list) else "" for k, v in r.items()} for r in rows]
+    out = []
+    for r in rows:
+        row = {(k or "").strip().lower().replace(" ", "_"): (v or "").strip() for k, v in r.items() if not isinstance(v, list)}
+        cut = [k for k, v in r.items() if k and v is None and k.strip().lower().replace(" ", "_") in NEEDED]
+        row[BROKEN] = "more cells than the header: a comma without quotes moves every later cell" if None in r else f"the row ends before {cut[0]}" if cut else ""
+        out.append(row)
+    return out
 
 
 def day(text):
@@ -69,6 +87,8 @@ def flag(text):
 def judge(row, plan, now):
     """(kind, note, step or None). kind: send, wait, over, held or look."""
     look = lambda why: ("look", why, None)  # noqa: E731
+    if row.get(BROKEN):
+        return look(row[BROKEN])
     marks = {k: flag(row.get(k, "")) for k in ("replied", "done", "stop", "ok_email", "ok_chat")}
     for k in ("stop", "done", "replied"):
         if marks[k]:
@@ -129,28 +149,31 @@ def main(argv=None):
         die(f"{args.save} exists already. Nothing is overwritten")
     plan = {}
     for r in read_rows(args.cadences):
+        if r[BROKEN]:
+            die(f"{args.cadences}: {r[BROKEN]}")
         if not r.get("drip") or not r.get("message") or not re.fullmatch(r"\d+", r.get("day", "")) or r.get("channel") not in ("email", "chat"):
             die(f"{args.cadences}: a step has no drip, no message, no day as a number or a channel that is not email or chat")
         plan.setdefault(r["drip"].lower(), []).append(r)
-    rows = [r for r in read_rows(args.people) if any(r.values())]
+    rows = [{k: line(v) for k, v in r.items()} for r in read_rows(args.people) if any(v for k, v in r.items() if k != BROKEN)]
     if not rows:
         die(f"{args.people} has no rows")
     missing = [c for c in NEEDED if c not in rows[0]]
     if missing:
         die(f"{args.people} has no column " + ", ".join(missing) + ". Without it nobody can tell who must not be written to")
-    stopped = {r["id"] for r in rows if flag(r["stop"]) is not False}
+    who = lambda r: r["id"].casefold()  # noqa: E731
+    stopped = {who(r) for r in rows if flag(r["stop"]) is not False or r[BROKEN]}
     judged = []
     for r in rows:
         kind, note, out = judge(r, plan, now)
-        if kind in ("send", "wait", "held") and r["id"] in stopped:
-            kind, note, out = "over", "said stop in another row", None
+        if kind in ("send", "wait", "held") and who(r) in stopped:
+            kind, note, out = "over", "said stop in another row" + (", or that row is broken" if any(x[BROKEN] and who(x) == who(r) for x in rows) else ""), None
         judged.append([r, kind, note, out])
     sends = sorted((j for j in judged if j[1] == "send"), key=lambda j: j[3]["category"] != "service")
-    taken = set()
+    taken = {who(r) for r in rows if day(r.get("last_sent", "")) == now}
     for j in sends:
-        if j[0]["id"] in taken:
+        if who(j[0]) in taken:
             j[1], j[2], j[3] = "wait", "has another message today", None
-        taken.add(j[0]["id"])
+        taken.add(who(j[0]))
     for kind, title in (("send", "SEND TODAY"), ("look", "NEEDS A LOOK"), ("held", "NO CONSENT"), ("wait", "LATER"), ("over", "DO NOT WRITE")):
         part = [j for j in judged if j[1] == kind]
         print(f"{title}: {len(part)}")
@@ -161,7 +184,7 @@ def main(argv=None):
         with open(args.save, "x", encoding="utf-8", newline="") as handle:
             out = csv.writer(handle)
             out.writerow(["id", "case", "step", "channel", "category", "message"])
-            out.writerows([j[0]["id"], j[0]["case"], j[3]["step"], j[3]["channel"], j[3]["category"], j[3]["message"]] for j in ready)
+            out.writerows([safe_cell(j[0]["id"]), j[0]["case"], j[3]["step"], j[3]["channel"], j[3]["category"], safe_cell(j[3]["message"])] for j in ready)
         print(f"{len(ready)} finished messages in {args.save}. After sending, write the step and the day into last_step and last_sent.")
     print(f"{len(rows)} rows judged for {now}. Read your inbox first: a reply that is not in the list cannot be seen here.")
     return 1 if any(j[1] == "look" for j in judged) else 0
