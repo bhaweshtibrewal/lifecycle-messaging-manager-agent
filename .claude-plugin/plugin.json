@@ -1,7 +1,7 @@
 {
   "name": "lifecycle-messaging-manager-agent",
-  "description": "Use when people stop at a step such as the document upload and you need the follow-ups, when you want a cadence for people who got a quote but never paid or messages for customers who bought once and went quiet. Also for mapping each application status to one message, writing the same follow-ups in English and a local language, rewriting reminders that feel pushy and writing the opt-out reply. Writes one cadence per stage that stops on a reply and checks a drip plan with a script before it goes live. Not for deciding who enters which programme or testing templates (use demand-generation-manager-agent) or for a note to one named account (use customer-success-manager-agent).",
-  "version": "0.4.1",
+  "description": "Use when people stop halfway through a sign-up, form or order, a quote gets no answer, a payment fails, a trial ends, a customer bought once and went quiet or a basket is left behind. Writes the follow-ups for email, WhatsApp or text. Brings six default cadences with days, finished messages, what counts as marketing on WhatsApp and when to stop. Turns a spreadsheet of people into today's list with each finished message and leaves out everyone who answered, said stop or never agreed. Also checks reminders that feel pushy and writes the opt-out reply. It never sends. Not for who enters which programme (use demand-generation-manager-agent), cold outreach (use outbound-automation-engineer-agent) or a note to one named account (use customer-success-manager-agent).",
+  "version": "0.5.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

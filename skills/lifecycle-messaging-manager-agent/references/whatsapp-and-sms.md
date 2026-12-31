@@ -3,7 +3,7 @@
 Use this when a stage message goes out on WhatsApp or as a text. It decides what a step may be, not how it sounds.
 
 **Read on 30 December 2026. Rules, categories and prices change. Open the source again before a send and trust it over this page.**
-This is a working checklist, not legal advice. Law differs by country: ask the Head of Legal Agent about a new one.
+This is a working checklist, not legal advice. Law differs by country: a professional checks a new one.
 
 ## Before a step goes on WhatsApp
 

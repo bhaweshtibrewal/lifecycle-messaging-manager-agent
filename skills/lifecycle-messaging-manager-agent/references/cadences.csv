@@ -1,0 +1,90 @@
+drip,step,day,channel,status,message,cta,category
+stopped,1,1,chat,started,"Hi {name}, your {thing} is saved. What is left: {left}. It takes a few minutes: {link}",Continue,marketing
+stopped,2,3,email,started,"Subject: What is left for your {thing}
+
+Hi {name},
+
+you started your {thing} and one part is open: {left}. If you have it at hand, you are done in a few minutes. If something did not work, answer this mail and tell me where it got stuck. I read it myself.
+
+{link}",Continue where you stopped,marketing
+stopped,3,8,chat,started,"Hi {name}, one last note about your {thing}. Still want it? It is saved here: {link} If not, no answer needed. I will not write about it again.",Continue,marketing
+quote,1,2,email,quoted,"Subject: Is anything unclear in the quote?
+
+Hi {name},
+
+you have my quote for {thing} over {amount}. Two things people often ask: what is included and when I can start. Is one of them open for you, or something else? A short answer is enough.",Answer this mail,marketing
+quote,2,6,chat,quoted,"Hi {name}, about the quote for {thing}: shall I keep the date for you? It is valid until {date}. Yes, not yet or no is all I need.",Answer yes or not yet or no,marketing
+quote,3,14,email,quoted,"Subject: Shall I close the quote?
+
+Hi {name},
+
+I have not heard from you about {thing}, so I will close the quote on {date}. If the timing was wrong, answer with a month and I will write to you then. If you chose someone else, that is fine too. One line about the reason would help me.",Answer with a month,marketing
+payment,1,0,email,payment open,"Subject: Your payment of {amount} did not go through
+
+Hi {name},
+
+the payment of {amount} for {thing} did not go through. Often the card has expired or the bank asked for a confirmation. Nothing changes for you now. You can put in a card here:
+
+{link}",Update the card,service
+payment,2,4,email,payment open,"Subject: Still open: {amount} for {thing}
+
+Hi {name},
+
+we tried again and {amount} for {thing} is still open. Your access stays on until {date}. The fastest way is to update the card here:
+
+{link}
+
+If you want to stop instead, answer this mail and I will end it.",Update the card,service
+payment,3,10,email,payment open,"Subject: {thing} stops on {date}
+
+Hi {name},
+
+{amount} is still open, so {thing} stops on {date}. Your data stays and you can come back. If the payment is a problem right now, answer me before that day and we find a way.
+
+{link}",Update the card,service
+trial,1,0,email,trial,"Subject: Your trial ends in 3 days
+
+Hi {name},
+
+your trial of {thing} ends on {date}. After that it costs {amount}. What you made stays for you either way. If you want to go on, choose a plan here:
+
+{link}",Choose a plan,marketing
+trial,2,3,chat,trial,"Hi {name}, today is the last day of your trial of {thing}. Going on costs {amount}: {link} Not for you? One word about why helps me a lot.",Choose a plan,marketing
+trial,3,10,email,trial over,"Subject: What was missing?
+
+Hi {name},
+
+you tried {thing} and did not go on. I would like to know the one thing that was missing. Price, a feature or time? One word is enough. I will not write again about the trial.",Answer with one word,marketing
+once,1,7,email,bought once,"Subject: Does {thing} work for you?
+
+Hi {name},
+
+you have had {thing} for a week. Is it doing what you bought it for? If not, answer me and I will look at it. If yes, this is what most people try next:
+
+{link}",See the next step,marketing
+once,2,30,email,bought once,"Subject: {left}
+
+Hi {name},
+
+one thing that may be useful since you bought {thing}: {left}. It is here:
+
+{link}",Have a look,marketing
+once,3,90,email,bought once,"Subject: Time for the next one?
+
+Hi {name},
+
+it has been about three months since {thing}. If you need it again, this is the quickest way:
+
+{link}
+
+If not, you do not have to do anything.",Order again,marketing
+cart,1,1,email,cart,"Subject: Your {thing} is still in the basket
+
+Hi {name},
+
+you put {thing} for {amount} in the basket. It is saved here:
+
+{link}
+
+Is something open, for example delivery or size? Answer this mail.",Go to the basket,marketing
+cart,2,4,chat,cart,"Hi {name}, may I ask what held you back with {thing}? Price, delivery or just not now? One word is enough. I will not write about the basket again.",Answer with one word,marketing

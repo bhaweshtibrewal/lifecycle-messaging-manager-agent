@@ -1,6 +1,6 @@
 # Stage cadences and existing-customer segments
 
-Every day value, gap and window below is a parameter the user sets. The names in `code` are suggestions.
+For more cases than the six in `cadences.md`. Days there are the default. The names in `code` are only needed for a sending tool.
 
 ## One cadence per stage
 

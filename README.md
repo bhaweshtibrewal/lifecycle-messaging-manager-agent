@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/lifecycle-messaging-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/lifecycle-messaging-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,23 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Lifecycle Messaging Manager Agent** is a free, open-source AI agent skill. It writes the status-led and re-engagement messages that move a person from drop-off to done. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**You always mean to follow up.** Put the people in a spreadsheet and get today's list with every message finished:
+
+```text
+$ python3 today.py people.csv --date 2027-01-14 --save send.csv
+SEND TODAY: 4
+  q2  quote: step 1 by email
+  q4  quote: step 3 by email
+NEEDS A LOOK: 2
+  c2  stopped: 'please not' in stop is neither yes nor no: nothing is written
+DO NOT WRITE: 1
+  q3  quote: answered: write back yourself
+```
+
+Shortened, from the invented list in `examples/people.csv`. Six cases are ready: stopped halfway, quote without an answer, failed
+payment, trial ending, bought once and basket left. 17 messages with days, channel and what ends them. The days are rules of thumb,
+so measure your own. Who said stop, answered or never agreed gets nothing. It never sends and it cannot see your inbox.
 
 <h3>A reply stops the follow-ups</h3>
 
@@ -52,15 +69,15 @@ Customers who bought once and went quiet hear from you at set gaps, never daily.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-- Maps each status in a journey to at most one message, channel and action.
-- Writes one cadence per journey stage (viewed, started, submitted, cancelled, quoted but not paid) that stops on a reply or "not interested".
-- Sends exactly one email and its chat twin to people who said "maybe later" and then went quiet.
-- Builds the existing-customer segment matrix: a short series per segment plus one periodic message, no pitch for repeat customers.
-- Sizes copy per channel: chat short enough to clear the fold with quick replies and no footer, email with one button and the legal footer.
-- Writes a local-language variant of every message as well as English.
-- Separates required notices from optional re-engagement so nothing repeats.
-- Writes honest opt-out replies that promise only what is true.
-- Ships `scripts/drip_check.py` to check gaps, calls to action, length, rejection words and opt-out wording.
+1. **Six cadences.** Days, channel and finished text for each step. You change the words, not start from nothing.
+2. **Today's list.** One row per person, one message a day at most, a payment before a tip.
+3. **Who gets nothing.** Answered, finished, said stop or no consent. An unknown word counts as stop and is shown to you.
+4. **Marketing or service.** Meta's own examples for WhatsApp, with the link. Read on 31 December 2026.
+5. **What is sent already.** What Stripe and Shopify can do for you, so nobody gets it twice.
+6. **The check.** Gaps, one request per message, length and words that hurt.
+7. **The way out.** An opt-out reply that promises only what is true.
+
+It writes messages, a list for today and checks. It never sends.
 
 </details>
 
@@ -73,6 +90,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent
 cd lifecycle-messaging-manager-agent/examples
+python3 ../skills/lifecycle-messaging-manager-agent/scripts/today.py people.csv --date 2027-01-14 --save send.csv
 python3 ../skills/lifecycle-messaging-manager-agent/scripts/drip_check.py drip.csv
 python3 ../skills/lifecycle-messaging-manager-agent/scripts/drip_check.py drip-fixed.csv
 ```
@@ -81,6 +99,7 @@ python3 ../skills/lifecycle-messaging-manager-agent/scripts/drip_check.py drip-f
 
 ## What the script does not see
 
+`today.py`: It does not see replies in your inbox, the time of day where people live or whether WhatsApp approved a template.
 `drip_check.py`: It does not see opt-in records, quiet hours, template approval or a link written without http or www.
 The rejection and opt-out checks know English words only.
 
@@ -113,25 +132,28 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/lifecycle-messaging-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your journey stages, opt-in records and existing messages, then asks which channels have proven opt-in. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste or point at, before any question. Then the skill reads `.crew/profile.md` (shared
+by every crew member) and `.crew/lifecycle-messaging-manager-agent.md` if they exist, asks at most 3 short questions with defaults and offers to
+save the answers: which of the six cases it is, where the list of people is and which channels they agreed to. Skip any question, or say "reconfigure" later. No secrets are
+stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/lifecycle-messaging-manager-agent/SKILL.md`.
+1. The skill is one folder: `skills/lifecycle-messaging-manager-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown, one table of messages and two Python scripts (standard library, no network). No binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
+- Never invent facts, numbers or quotes. An empty placeholder means the message does not go out.
+- Consent for that channel, or no message. An email consent is not one for WhatsApp.
+- An answer, a purchase or a stop ends it the same day. Unknown marks count as stop.
+- A cart, a half-finished form and a renewal are marketing, also when they sound like service. Never word them as service to save money.
+- One request per message, in the last lines. Never tell someone they were refused when they only stopped.
+- No false countdown, no "last chance" that is not one. Promise "I will not write again" only if it is true.
 
 </details>
 
@@ -142,23 +164,20 @@ From `SKILL.md`, word for word:
 
 The skill loads when a request looks like one of these:
 
-- Writing follow-ups for people who stopped midway through a journey.
-- Writing a cadence for quotes that were never paid.
-- Writing series for customers who bought once and went quiet.
-- Mapping statuses to messages.
-- Writing the same follow-ups in English and a local language.
-- Softening reminders that feel pushy or writing opt-out replies.
+- "Three people got a quote and never answered. What do I write, and when?"
+- "People stop at the document upload step. Write the follow-ups."
+- "A customer's card failed. Write the messages."
+- "Who in this list should hear from me today?"
+- "Our reminders feel pushy. Rewrite them."
+- "Write the messages for customers who bought once and went quiet."
+- "Write the opt-out reply."
 
 ## Example prompts
 
 ```text
-Many applicants stop at the document upload step. Map our statuses to messages, plan a chat drip with three angles
-plus an email fallback. Check it before we send anything.
-
-Write one cadence for people who got a quote and never paid. Gaps of 1, 4 and 9 days. English and a local-language
-variant. Stop on any reply.
-
-Build the existing-customer segment matrix for a shop with new, one-time and repeat buyers. No pitch for repeat buyers.
+I am a gardener and three quotes got no answer. Give me the messages with days, in my tone: short and friendly.
+Here is people.csv. Who gets a message today? Show me the ones you are not sure about.
+Many applicants stop at the document upload. Write a chat and email cadence and check it before I use it.
 ```
 
 </details>
@@ -281,11 +300,12 @@ Installer commands change between versions. If one fails, check it against your 
 ## Repo layout
 
 ```text
-skills/lifecycle-messaging-manager-agent/SKILL.md  the workflow (Agent Skills format)
-AGENTS.md                         the same workflow for other agents
-skills/lifecycle-messaging-manager-agent/references/   status map, drip angles, opt-out patterns
-skills/lifecycle-messaging-manager-agent/scripts/drip_check.py   drip plan check
+skills/lifecycle-messaging-manager-agent/SKILL.md          the workflow (Agent Skills format)
+skills/lifecycle-messaging-manager-agent/references/       tables, templates and the worked example
+skills/lifecycle-messaging-manager-agent/scripts/          the scripts the skill runs
+examples/                         files to try the scripts on
 tests/                            plain-assert tests (python3 tests/run_all.py)
+AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace

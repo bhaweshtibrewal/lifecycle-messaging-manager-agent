@@ -2,6 +2,14 @@
 
 All notable changes to Lifecycle Messaging Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `references/cadences.csv` and `cadences.md`: six default cadences with 17 finished messages, days, channels and what ends them. Before, the agent asked you for the days.
+- New: `scripts/today.py` turns a spreadsheet of people into today's list with each finished message. Who answered, said stop or never agreed gets nothing. A word it does not know counts as stop. It never sends. Tests and an invented list included.
+- New: which steps count as marketing on WhatsApp by Meta's own examples, and what Stripe and Shopify send already. Read on 31 December 2026.
+- Changed: one person is the default. `SKILL.md` is shorter.
+- Removed: `references/status-map-template.md`.
+
 ## v0.4.1
 
 - Fixed: a message on WhatsApp or SMS was never checked for length. Both are now, and any other channel name is reported instead of passed.

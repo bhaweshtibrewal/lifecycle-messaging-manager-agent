@@ -1,0 +1,11 @@
+id,case,since,last_step,last_sent,replied,done,stop,ok_email,ok_chat,name,thing,left,link,amount,date
+q1,quote,2027-01-08,1,2027-01-11,no,no,no,yes,yes,Rosa,the garden wall,,,"1,850 EUR",31 January
+q2,quote,2027-01-12,0,,no,no,no,yes,no,Emil,two raised beds,,,640 EUR,2 February
+q3,quote,2026-12-29,2,2027-01-06,Yes,no,no,yes,yes,Mara,a pond,,,"2,400 EUR",20 January
+q4,quote,2026-12-20,2,2027-01-03,no,no,no,yes,yes,Theo,the front hedge,,,380 EUR,20 January
+p1,payment,2027-01-14,0,,no,no,no,yes,no,Ines,the monthly garden care,,https://garden.example/pay,45 EUR,31 January
+p1,once,2027-01-05,0,,no,no,no,yes,no,Ines,the winter cut,,https://garden.example/spring,,
+c1,stopped,2027-01-13,0,,no,no,no,yes,yes,Jan,booking,a photo of the garden,https://garden.example/book/7,,
+c2,stopped,2027-01-10,1,2027-01-11,no,no,please not,yes,yes,Lea,booking,a photo of the garden,https://garden.example/book/9,,
+o1,once,2026-10-02,0,,no,no,no,yes,no,Karl,the autumn cut,,https://garden.example/spring,,
+c3,stopped,2027-01-06,1,2027-01-07,no,no,no,no,yes,Nina,booking,a photo of the garden,https://garden.example/book/4,,

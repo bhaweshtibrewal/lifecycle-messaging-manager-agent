@@ -5,7 +5,7 @@
 Lifecycle Messaging Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,6 +19,15 @@ Licence: Apache-2.0. Version: 0.4.1. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [today.py](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/scripts/today.py): script the skill runs
+- [drip_check.py](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/scripts/drip_check.py): script the skill runs
+- [cadences.csv](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/references/cadences.csv): reference the skill loads on demand
+- [cadences.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/references/cadences.md): reference the skill loads on demand
+- [whatsapp-and-sms.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/references/whatsapp-and-sms.md): reference the skill loads on demand
+- [opt-out-patterns.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/references/opt-out-patterns.md): reference the skill loads on demand
+- [stage-cadences-and-segments.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/references/stage-cadences-and-segments.md): reference the skill loads on demand
+- [drip-angles.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/references/drip-angles.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent/blob/main/skills/lifecycle-messaging-manager-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 
