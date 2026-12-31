@@ -19,26 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Lifecycle Messaging Manager Agent** is a free, open-source AI agent skill. It writes the status-led and re-engagement messages that move a person from drop-off to done. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Lifecycle Messaging Manager Agent** is a free, open-source AI agent skill. It writes to people who stopped halfway, did not pay, tried or bought once: the days, the finished texts and the rule when to stop. It never sends. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**You always mean to follow up.** Put the people in a spreadsheet and get today's list with every message finished:
-
-```text
-$ python3 today.py people.csv --date 2027-01-14 --save send.csv
-SEND TODAY: 4
-  q2  quote: step 1 by email
-  q4  quote: step 3 by email
-NEEDS A LOOK: 2
-  c2  stopped: 'please not' in stop is neither yes nor no: nothing is written
-DO NOT WRITE: 1
-  q3  quote: answered: write back yourself
-```
-
-Shortened, from the invented list in `examples/people.csv`. Six cases are ready: stopped halfway, quote without an answer, failed
-payment, trial ending, bought once and basket left. 17 messages with days, channel and what ends them. The days are rules of thumb,
-so measure your own. Who said stop, answered or never agreed gets nothing. It never sends and it cannot see your inbox.
 
 <h3>A reply stops the follow-ups</h3>
 
@@ -68,6 +51,23 @@ Customers who bought once and went quiet hear from you at set gaps, never daily.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**You always mean to follow up.** Put the people in a spreadsheet and get today's list with every message finished:
+
+```text
+$ python3 today.py people.csv --date 2027-01-14 --save send.csv
+SEND TODAY: 4
+  q2  quote: step 1 by email
+  q4  quote: step 3 by email
+NEEDS A LOOK: 2
+  c2  stopped: 'please not' in stop is neither yes nor no: nothing is written
+DO NOT WRITE: 1
+  q3  quote: answered: write back yourself
+```
+
+Shortened, from the invented list in `examples/people.csv`. Six cases are ready: stopped halfway, quote without an answer, failed
+payment, trial ending, bought once and basket left. 17 messages with days, channel and what ends them. The days are rules of thumb,
+so measure your own. Who said stop, answered or never agreed gets nothing. It never sends and it cannot see your inbox.
 
 1. **Six cadences.** Days, channel and finished text for each step. You change the words, not start from nothing.
 2. **Today's list.** One row per person, one message a day at most, a payment before a tip.
@@ -223,7 +223,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Lifecycle Messaging Manager Agent?
 
-Lifecycle Messaging Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes the status-led and re-engagement messages that move a person from drop-off to done.
+Lifecycle Messaging Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes to people who stopped halfway, did not pay, tried or bought once: the days, the finished texts and the rule when to stop. It never sends.
 
 ### Is Lifecycle Messaging Manager Agent a Claude skill?
 
