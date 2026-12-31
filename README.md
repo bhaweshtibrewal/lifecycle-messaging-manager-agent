@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Lifecycle Messaging Manager Agent: Writes the status-led and re-engagement messages that move a person from drop-off to done. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Lifecycle Messaging Manager Agent: Know who to write to today and get each message finished. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Lifecycle Messaging Manager Agent: AI lifecycle messaging writer
 
-<h3>Stop reminders that sound like threats, come too fast or promise to stop for ever.</h3>
+<h3>Know who to write to today and get each message finished.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of drip_check.py: a reminder drip is stopped for a threat, crowded steps and a false opt-out promise, then a rewrite passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of today.py on an invented list: four people get a message today, two need a look and one who answered gets none." width="100%"></picture></p>
 
 </div>
 
@@ -23,31 +23,31 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A reply stops the follow-ups</h3>
+<h3>A finished message, not a template</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A reply stops the follow-ups: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="A finished message, not a template: quoted from the worked example" width="470">
 
-Each cadence ends the moment the person answers, and each message has a local-language twin.
-
-<br clear="all">
-
-<h3>One link per message</h3>
-
-<img align="right" src="assets/row-2.svg" alt="One link per message: quoted from the worked example" width="470">
-
-The check counts calls to action, so a message with two links is sent back for one fix.
+Days, channel and text are ready for six cases, from a quote without an answer to a basket left behind.
 
 <br clear="all">
 
-<h3>Quiet customers get a slow series</h3>
+<h3>An unclear no counts as stop</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Quiet customers get a slow series: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="An unclear no counts as stop: quoted from the worked example" width="470">
 
-Customers who bought once and went quiet hear from you at set gaps, never daily.
+A word it does not know is shown to you and nothing is written to that person.
 
 <br clear="all">
 
-**What it won't do:** deciding who enters which programme or testing templates (use the [Demand Generation Manager Agent](https://github.com/bhaweshtibrewal/demand-generation-manager-agent)) or a note to one named account (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)).
+<h3>Your present reminders, checked</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Your present reminders, checked: a captured run" width="470">
+
+It finds steps that come too fast, a threat and a promise you cannot keep.
+
+<br clear="all">
+
+**What it won't do:** who enters which programme (use the [Demand Generation Manager Agent](https://github.com/bhaweshtibrewal/demand-generation-manager-agent)), cold outreach (use the [Outbound Automation Engineer Agent](https://github.com/bhaweshtibrewal/outbound-automation-engineer-agent)) or a note to one named account (use the [Customer Success Manager Agent](https://github.com/bhaweshtibrewal/customer-success-manager-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -90,18 +90,11 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/lifecycle-messaging-manager-agent
 cd lifecycle-messaging-manager-agent/examples
-python3 ../skills/lifecycle-messaging-manager-agent/scripts/today.py people.csv --date 2027-01-14 --save send.csv
+python3 ../skills/lifecycle-messaging-manager-agent/scripts/today.py people.csv --date 2027-01-14
 python3 ../skills/lifecycle-messaging-manager-agent/scripts/drip_check.py drip.csv
-python3 ../skills/lifecycle-messaging-manager-agent/scripts/drip_check.py drip-fixed.csv
 ```
 
 </details>
-
-## What the script does not see
-
-`today.py`: It does not see replies in your inbox, the time of day where people live or whether WhatsApp approved a template.
-`drip_check.py`: It does not see opt-in records, quiet hours, template approval or a link written without http or www.
-The rejection and opt-out checks know English words only.
 
 ## Quick install
 
@@ -329,6 +322,17 @@ pip install skills-ref && agentskills validate skills/lifecycle-messaging-manage
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
+
+<details>
+<summary><b>More</b></summary>
+
+## What the script does not see
+
+`today.py`: It does not see replies in your inbox, the time of day where people live or whether WhatsApp approved a template.
+`drip_check.py`: It does not see opt-in records, quiet hours, template approval or a link written without http or www.
+The rejection and opt-out checks know English words only.
 
 </details>
 
