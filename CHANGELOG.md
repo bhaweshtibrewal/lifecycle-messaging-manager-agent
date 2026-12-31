@@ -2,6 +2,12 @@
 
 All notable changes to Lifecycle Messaging Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Lifecycle Messaging Manager: a follow-up for everyone who went quiet". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 Look at messages you prepared with `today.py` v0.5.0 when your list has commas inside a cell.
