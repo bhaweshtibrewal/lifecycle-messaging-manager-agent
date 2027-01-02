@@ -51,19 +51,28 @@ def safe_cell(text):
     return "'" + text if re.match(r"\s*[=+@-]", text) and not re.fullmatch(r"[+-]?[\d\s().,-]+", text) else text
 
 
+def column(text):
+    """A column name as it is looked up: "First name" and "first_name" are the same."""
+    return (text or "").strip().lower().replace(" ", "_")
+
+
 def read_rows(path):
     try:
         raw = pathlib.Path(path).read_bytes()
         text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
     except (OSError, UnicodeDecodeError) as err:
         die(f"{path} could not be read: {type(err).__name__}")
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     first = text.split("\n", 1)[0]
     mark = max(",;\t", key=first.count)
-    rows = list(csv.DictReader(io.StringIO(text), delimiter=mark))
+    try:
+        rows = list(csv.DictReader(io.StringIO(text), delimiter=mark))
+    except csv.Error as err:
+        die(f"{path} could not be read: {err}")
     out = []
     for r in rows:
-        row = {(k or "").strip().lower().replace(" ", "_"): (v or "").strip() for k, v in r.items() if not isinstance(v, list)}
-        cut = [k for k, v in r.items() if k and v is None and k.strip().lower().replace(" ", "_") in NEEDED]
+        row = {column(k): (v or "").strip() for k, v in r.items() if not isinstance(v, list)}
+        cut = [k for k, v in r.items() if k and v is None and column(k) in NEEDED]
         row[BROKEN] = "more cells than the header: a comma without quotes moves every later cell" if None in r else f"the row ends before {cut[0]}" if cut else ""
         out.append(row)
     return out
@@ -126,10 +135,13 @@ def judge(row, plan, now):
         else:
             return "held", f"no consent for {way}", None
     text = step["message"]
-    empty = [p for p in dict.fromkeys(re.findall(r"\{(\w+)\}", text)) if not row.get(p)]
+    names = [column(p) for p in re.findall(r"\{([^{}]*)\}", text)]
+    if re.search(r"[{}]", re.sub(r"\{[^{}]*\}", "", text)) or "" in names:
+        return look("the message of this step has a { or } that belongs to no placeholder")
+    empty = [p for p in dict.fromkeys(names) if p == BROKEN or not row.get(p)]
     if empty:
         return look("the message needs " + ", ".join(empty) + " and the row has none")
-    text = re.sub(r"\{(\w+)\}", lambda m: row[m.group(1)], text)
+    text = re.sub(r"\{([^{}]*)\}", lambda m: row[column(m.group(1))], text)
     if way == "email" and not text.startswith("Subject:"):
         text = f"Subject: {row.get('thing') or 'A short question'}\n\n{text}"
     return "send", f"step {last + 1} by {way}", {"step": last + 1, "channel": way, "category": step.get("category", ""), "message": text}
@@ -154,6 +166,9 @@ def main(argv=None):
         if not r.get("drip") or not r.get("message") or not re.fullmatch(r"\d+", r.get("day", "")) or r.get("channel") not in ("email", "chat"):
             die(f"{args.cadences}: a step has no drip, no message, no day as a number or a channel that is not email or chat")
         plan.setdefault(r["drip"].lower(), []).append(r)
+    for steps in plan.values():
+        if all(re.fullmatch(r"\d+", s.get("step", "")) for s in steps):
+            steps.sort(key=lambda s: int(s["step"]))
     rows = [{k: line(v) for k, v in r.items()} for r in read_rows(args.people) if any(v for k, v in r.items() if k != BROKEN)]
     if not rows:
         die(f"{args.people} has no rows")
@@ -181,7 +196,11 @@ def main(argv=None):
             print(f"  {r['id'] or '(no id)'}  {r['case']}: {note}")
     ready = [j for j in judged if j[1] == "send"]
     if args.save and ready:
-        with open(args.save, "x", encoding="utf-8", newline="") as handle:
+        try:
+            handle = open(args.save, "x", encoding="utf-8", newline="")
+        except OSError as err:
+            die(f"{args.save} could not be written: {err.strerror}")
+        with handle:
             out = csv.writer(handle)
             out.writerow(["id", "case", "step", "channel", "category", "message"])
             out.writerows([safe_cell(j[0]["id"]), j[0]["case"], j[3]["step"], j[3]["channel"], j[3]["category"], safe_cell(j[3]["message"])] for j in ready)

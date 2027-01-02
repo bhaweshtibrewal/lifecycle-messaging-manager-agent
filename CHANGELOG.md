@@ -2,6 +2,17 @@
 
 All notable changes to Lifecycle Messaging Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+Look at messages you prepared with your own cadence file: a placeholder or a step could be wrong in them.
+
+- Fixed: `today.py` left a placeholder such as {first name} or {{name}} in a finished message. It is now filled from that column. What cannot be filled makes the row NEEDS A LOOK.
+- Fixed: `today.py` took the steps of your own cadence in the order of the file. It now goes by the step number.
+- Fixed: `today.py` stopped with a crash on a file with old Mac line ends and when the folder for `--save` is not there.
+- Fixed: `drip_check.py` said "0 problems" when a comma without quotes had moved the cells of a row. The row is now named.
+- Fixed: `drip_check.py` did not compare the gaps when the drip name was written in two ways or left empty after the first step.
+- Fixed: `drip_check.py` now reads files with semicolons, as `today.py` does.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

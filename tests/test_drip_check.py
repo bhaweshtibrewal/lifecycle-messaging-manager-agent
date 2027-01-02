@@ -88,3 +88,21 @@ def test_excel_files_missing_columns_and_no_rows():
     for data, word in ((None, "error"), ("", "missing columns"), (HEAD, "nothing was checked"), ("drip,step,day\nd,1,1\n", "status")):
         code, out = cli(data)
         assert code == 2 and word in out and "0 problem(s)" not in out, out
+
+
+def test_a_comma_without_quotes_is_reported():
+    code, out = cli(HEAD + "d1,1,1,chat,pending,Hi, your application was rejected,Go\n")
+    assert code == 1 and "row 1: more cells than the header" in out, out
+    assert cli(HEAD + "d1,1,1,chat,pending,Finish the last step.,Go,,\n")[0] == 0
+
+
+def test_steps_of_one_drip_stay_together():
+    rows = [(1, 1), (2, 9), (3, 10)]
+    probs = dc.check([dict(r(s, d), drip=name) for (s, d), name in zip(rows, ("Upload", "upload", " UPLOAD "))])
+    assert probs == ["Upload: gap before step 3 is shorter than the one before it"], probs
+    probs = dc.check([dict(r(s, d), drip=name) for (s, d), name in zip(rows, ("Upload", "", ""))])
+    assert len(probs) == 2 and all("has no drip name, so its gap was not checked" in p for p in probs), probs
+
+
+def test_semicolons_are_read():
+    assert cli((HEAD + "d1,1,1,chat,pending,Finish the last step.,Go\n").replace(",", ";"))[0] == 0

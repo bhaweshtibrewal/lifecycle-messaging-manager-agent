@@ -122,3 +122,31 @@ def test_a_cell_cannot_add_a_line_or_a_formula():
         own.write_text("drip,day,channel,category,message\nstopped,0,chat,service,{thing} waits for you\n")
         for thing, start in (("=IMAGE(A1)", "'=IMAGE"), ("@SUM(1)", "'@SUM"), ("a table", "a table")):
             assert run(GOOD.replace("the course", thing), "--cadences", str(own))[2][0]["message"].startswith(start), thing
+
+
+def own(text, body=GOOD, **kw):
+    with tempfile.TemporaryDirectory() as d:
+        path = pathlib.Path(d, "c.csv")
+        path.write_text(text, encoding="utf-8")
+        return run(body, "--cadences", str(path), **kw)
+
+
+def test_steps_go_by_their_number_and_not_by_their_place_in_the_file():
+    text = "drip,step,day,channel,message\nstopped,10,30,chat,TENTH\nstopped,2,3,chat,SECOND\nstopped,1,1,chat,FIRST\n"
+    assert own(text)[2][0]["message"] == "FIRST"
+
+
+def test_a_placeholder_is_filled_or_the_row_needs_a_look():
+    for words in ("Hi { name }", "Hi {Name}"):
+        assert own(f"drip,day,channel,message\nstopped,0,chat,{words}\n")[2][0]["message"] == "Hi Ada", words
+    head = HEAD.replace("left", "First name")
+    assert own("drip,day,channel,message\nstopped,0,chat,Hi {first name}\n", head=head)[2][0]["message"] == "Hi one lesson"
+    for words in ("Hi {first name}", "Hi {{name}}", "Hi {name", "Hi name}", "Hi {}", "Hi {broken}"):
+        rc, text, sent = own(f"drip,day,channel,message\nstopped,0,chat,{words}\n")
+        assert rc == 1 and sent == [] and "NEEDS A LOOK: 1" in text, (words, sent)
+
+
+def test_old_mac_line_ends_and_a_folder_that_is_not_there():
+    assert len(run(GOOD.replace("\n", "\r"), head=HEAD.replace("\n", "\r"))[2]) == 1
+    rc, text, _ = run(GOOD, "--save", str(ROOT / "no-such-folder" / "s.csv"))
+    assert rc == 2 and "could not be written" in text, text

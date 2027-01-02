@@ -50,8 +50,10 @@ def check(rows, chat_max=320, email_words=180):
     by_drip = defaultdict(list)
     rows = [{k: r.get(k) or "" for k in COLUMNS} for r in rows]
     for r in rows:
-        by_drip[r["drip"]].append(r)
-    for drip, steps in by_drip.items():
+        by_drip[" ".join(r["drip"].lower().split())].append(r)
+    probs += [f"step {r['step'] or '?'} has no drip name, so its gap was not checked" for r in by_drip.pop("", [])]
+    for steps in by_drip.values():
+        drip = steps[0]["drip"]
         bad = [f"{drip} step {s['step'] or '?'}: {k} '{s[k]}' is not a number" for s in steps for k in ("step", "day") if number(s[k]) is None]
         if bad:
             probs += bad + [f"{drip}: the gaps between steps were not checked"]
@@ -147,18 +149,22 @@ def main(argv):
     p.add_argument("--email-words", type=int, default=180)
     a = p.parse_args(argv)
     try:
-        reader = csv.reader(io.StringIO(read_text(a.csv), newline=""))
+        text = read_text(a.csv)
+        first = (text.splitlines() or [""])[0]
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=first.count))
         header = [h.strip().lower() for h in next(reader, [])]
         missing = [c for c in COLUMNS if c not in header]
         if missing:
             raise ValueError(f"missing columns: {', '.join(missing)}")
-        rows = [dict(zip(header, r)) for r in reader if any(c.strip() for c in r)]
+        cells = [r for r in reader if any(c.strip() for c in r)]
+        rows = [dict(zip(header, r)) for r in cells]
         if not rows:
             raise ValueError("no messages in the file, so nothing was checked")
     except (OSError, ValueError, csv.Error) as e:
         print(f"error: {a.csv}: {e}", file=sys.stderr)
         return 2
-    probs = check(rows, a.chat_max, a.email_words)
+    probs = [f"row {n}: more cells than the header: a comma without quotes moves every later cell, so it was not checked right"
+             for n, r in enumerate(cells, 1) if any(c.strip() for c in r[len(header):])] + check(rows, a.chat_max, a.email_words)
     for p in probs:
         print(p)
     print(f"drip_check: {len(rows)} message(s), {len(probs)} problem(s)")
